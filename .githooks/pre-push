@@ -1,0 +1,10 @@
+#!/bin/sh
+# Prima di ogni push (circa 30 secondi): tipi corretti e tutti i test verdi.
+# Se qualcosa fallisce il push si ferma e niente di rotto arriva su GitHub.
+set -e
+echo "→ Controllo tipi"
+npm run typecheck -w apps/api --silent
+echo "→ Test"
+npm test --silent
+# Vulnerabilità note nei pacchetti: solo avviso, non blocca (serve internet).
+npm audit --omit=dev --audit-level=high >/dev/null 2>&1 || echo "⚠ npm audit: vulnerabilità alte nei pacchetti, da controllare (npm audit --omit=dev)"

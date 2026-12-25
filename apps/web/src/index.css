@@ -1,0 +1,810 @@
+@import "tailwindcss";
+
+@theme {
+  --color-crema: #f6f1ea;
+  --color-carta: #fffdf9;
+  --color-sabbia: #e3d8c8;
+  --color-inchiostro: #241c17;
+  --color-tenue: #6b5d52;
+  --color-terra: #a8471f;
+  --color-terra-scura: #7e3315;
+  --color-terra-chiara: #f3e3d6;
+  --color-su-terra: #fffdf9;
+  --color-salvia: #3f6b52;
+  --color-salvia-chiara: #e1eee6;
+  --color-rosso: #a3281f;
+  --color-rosso-chiaro: #fbe4e1;
+  --color-ambra-chiara: #fbefcf;
+  --font-titoli: "Newsreader Variable", "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+}
+
+/*
+ * Palette scelte dal titolare in Gestione → Sito. Ogni tema ha una versione chiara e una scura:
+ * quale si vede lo decide il dispositivo (prefers-color-scheme). «terra» chiaro è in @theme.
+ * Con il tema scuro «scura» vuol dire «più contrastata», quindi più chiara.
+ */
+[data-tema="salvia"] {
+  --color-crema: #f1f4ef;
+  --color-carta: #fbfcfa;
+  --color-sabbia: #d3dcd2;
+  --color-inchiostro: #1d2822;
+  --color-tenue: #55645a;
+  --color-terra: #3f6b52;
+  --color-terra-scura: #2b4c39;
+  --color-terra-chiara: #e0ebe3;
+  --color-su-terra: #fbfcfa;
+}
+[data-tema="cipria"] {
+  --color-crema: #f9f2f2;
+  --color-carta: #fffbfb;
+  --color-sabbia: #ead6da;
+  --color-inchiostro: #2e2226;
+  --color-tenue: #6b575d;
+  --color-terra: #9a4a60;
+  --color-terra-scura: #763548;
+  --color-terra-chiara: #f4e2e7;
+  --color-su-terra: #fffbfb;
+}
+[data-tema="notte"] {
+  --color-crema: #f4f1ea;
+  --color-carta: #fffdf8;
+  --color-sabbia: #ddd6c8;
+  --color-inchiostro: #1d1f24;
+  --color-tenue: #5f5b53;
+  --color-terra: #8a6a2b;
+  --color-terra-scura: #6b511d;
+  --color-terra-chiara: #f1e8d4;
+  --color-su-terra: #fffdf8;
+}
+/* Barber shop: nero, crema e rosso da insegna; titoli in maiuscolo stretto (Oswald). */
+[data-tema="barbiere"] {
+  --color-crema: #f4f1ea;
+  --color-carta: #ffffff;
+  --color-sabbia: #d9d3c9;
+  --color-inchiostro: #141414;
+  --color-tenue: #5e5850;
+  --color-terra: #b3261e;
+  --color-terra-scura: #8c1d17;
+  --color-terra-chiara: #f6e3e1;
+  --color-su-terra: #ffffff;
+  --font-titoli: "Oswald Variable", "Arial Narrow", "Roboto Condensed", sans-serif;
+}
+[data-tema="barbiere"] :is(h1, h2, h3) {
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+/* Righe diagonali rosso-bianco-blu, come il palo dei barbieri. */
+.striscia-barbiere {
+  height: 6px;
+  background: repeating-linear-gradient(-45deg, #b3261e 0 12px, #f3ede1 12px 24px, #2f6fb0 24px 36px, #f3ede1 36px 48px);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-salvia: #8cc3a0;
+    --color-salvia-chiara: #22332a;
+    --color-rosso: #f0897e;
+    --color-rosso-chiaro: #3b2220;
+    --color-ambra-chiara: #3a321d;
+    color-scheme: dark;
+  }
+  :root,
+  [data-tema="terra"] {
+    --color-crema: #171311;
+    --color-carta: #211b18;
+    --color-sabbia: #3a302a;
+    --color-inchiostro: #f3ebe2;
+    --color-tenue: #b3a597;
+    --color-terra: #d9774e;
+    --color-terra-scura: #f0a07c;
+    --color-terra-chiara: #3a2419;
+    --color-su-terra: #171311;
+  }
+  [data-tema="salvia"] {
+    --color-crema: #121714;
+    --color-carta: #1a211d;
+    --color-sabbia: #313b35;
+    --color-inchiostro: #e9f0eb;
+    --color-tenue: #9fb0a5;
+    --color-terra: #7fb894;
+    --color-terra-scura: #a6d4b6;
+    --color-terra-chiara: #1f3127;
+    --color-su-terra: #121714;
+  }
+  [data-tema="cipria"] {
+    --color-crema: #181214;
+    --color-carta: #221a1d;
+    --color-sabbia: #3d3034;
+    --color-inchiostro: #f5e9ec;
+    --color-tenue: #b9a3aa;
+    --color-terra: #d98aa0;
+    --color-terra-scura: #f0b3c4;
+    --color-terra-chiara: #3a2229;
+    --color-su-terra: #181214;
+  }
+  [data-tema="notte"] {
+    --color-crema: #16171b;
+    --color-carta: #1f2126;
+    --color-sabbia: #383a41;
+    --color-inchiostro: #f1ece2;
+    --color-tenue: #aaa497;
+    --color-terra: #c8a35a;
+    --color-terra-scura: #e2c584;
+    --color-terra-chiara: #2d2a22;
+    --color-su-terra: #16171b;
+  }
+  [data-tema="barbiere"] {
+    --color-crema: #141414;
+    --color-carta: #1c1c1c;
+    --color-sabbia: #333130;
+    --color-inchiostro: #f3ede1;
+    --color-tenue: #a39d92;
+    --color-terra: #b3261e;
+    --color-terra-scura: #ef6a5e;
+    --color-terra-chiara: #2a1a18;
+    --color-su-terra: #ffffff; /* bianco su rosso #b3261e = 6.5:1; il passaggio del mouse non schiarisce lo sfondo (vedi .btn-primario barbiere) */;
+  }
+}
+
+@layer base {
+  html {
+    background: var(--color-crema);
+    color: var(--color-inchiostro);
+    font-family: "Avenir Next", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    min-height: 100dvh;
+    line-height: 1.5;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-titoli);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-terra);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-md border px-4 py-2 text-base font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primario {
+    @apply border-terra bg-terra text-su-terra hover:bg-terra-scura hover:border-terra-scura;
+  }
+  .btn-secondario {
+    @apply border-inchiostro/25 bg-transparent text-inchiostro hover:border-inchiostro/60;
+  }
+  .btn-pericolo {
+    @apply border-rosso bg-rosso text-white hover:brightness-90;
+  }
+  .btn-piccolo {
+    @apply min-h-9 px-3 py-1 text-sm;
+  }
+  .card {
+    @apply rounded-lg border border-sabbia bg-carta p-4 sm:p-5;
+  }
+  .etichetta {
+    @apply mb-1 block text-sm font-semibold;
+  }
+  .campo {
+    @apply min-h-11 w-full rounded-md border border-tenue/50 bg-carta px-3 py-2 text-base text-inchiostro placeholder:text-tenue/70 aria-[invalid=true]:border-rosso;
+  }
+  .errore-campo {
+    @apply mt-1 text-sm font-medium text-rosso;
+  }
+  .aiuto-campo {
+    @apply mt-1 text-sm text-tenue;
+  }
+  .chip {
+    @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold;
+  }
+  .link {
+    @apply font-medium text-terra-scura underline decoration-1 underline-offset-4 hover:decoration-2;
+  }
+  /* Riga del listino: nome … prezzo, con i puntini in mezzo come nei menu stampati. */
+  .puntini {
+    @apply mx-2 mb-1.5 flex-1 border-b border-dotted border-tenue/60;
+  }
+  .occhiello {
+    @apply text-xs font-semibold tracking-[0.18em] text-terra-scura uppercase;
+  }
+  .tabella th {
+    @apply border-b border-sabbia px-3 py-2 text-left text-sm font-semibold text-tenue;
+  }
+  .tabella td {
+    @apply border-b border-sabbia/60 px-3 py-2 align-top text-sm;
+  }
+}
+
+dialog::backdrop {
+  background: rgb(20 16 14 / 0.6);
+}
+dialog {
+  background: var(--color-carta);
+  color: var(--color-inchiostro);
+}
+
+/*
+ * Stile in due famiglie. Le regole stanno fuori dai layer così battono le utility Tailwind.
+ * Salone = tutti i temi tranne barbiere; barbiere = [data-tema="barbiere"]. Colori solo da variabili del tema.
+ * Qui non si imposta mai display/position (li dà il TSX), tranne header, hero e decori.
+ */
+html {
+  scroll-padding-top: 5rem;
+}
+body {
+  overflow-x: clip;
+}
+
+/* Filo (salone) e striscia (barbiere) sotto l'header: il TSX li disegna entrambi, qui se ne vede uno. */
+:root:not([data-tema="barbiere"]) .striscia-barbiere,
+[data-tema="barbiere"] .filo-salone {
+  display: none;
+}
+.filo-salone {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--color-terra), var(--color-terra-scura), transparent);
+}
+
+/* Header fisso. */
+.sito-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+:root:not([data-tema="barbiere"]) .sito-header {
+  background: color-mix(in srgb, var(--color-crema) 78%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(1.3);
+  backdrop-filter: blur(14px) saturate(1.3);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-inchiostro) 10%, transparent);
+}
+[data-tema="barbiere"] .sito-header {
+  background: var(--color-crema);
+  border-bottom: 2px solid var(--color-inchiostro);
+}
+/* Menu a pannello solo su telefono. */
+@media (width < 48rem) {
+  :root:not([data-tema="barbiere"]) .sito-header nav {
+    border-radius: 1.25rem;
+  }
+  [data-tema="barbiere"] .sito-header nav {
+    border: 2px solid var(--color-inchiostro);
+    box-shadow: 4px 4px 0 var(--color-inchiostro);
+  }
+}
+[data-tema="barbiere"] .sito-header nav,
+[data-tema="barbiere"] .btn {
+  font-family: var(--font-titoli);
+}
+
+/* Forma e carattere dei pulsanti (non i piccoli della gestione). */
+:root:not([data-tema="barbiere"]) .btn:not(.btn-piccolo) {
+  min-height: 3rem;
+  padding-inline: 1.5rem;
+  border-radius: 9999px;
+}
+:root:not([data-tema="barbiere"]) .btn-primario:not(:disabled) {
+  border-color: transparent;
+  background-image: linear-gradient(135deg, var(--color-terra), var(--color-terra-scura));
+  box-shadow: 0 8px 22px -8px color-mix(in srgb, var(--color-terra) 55%, transparent);
+}
+:root:not([data-tema="barbiere"]) .btn-primario:not(:disabled):hover {
+  filter: brightness(1.06);
+}
+[data-tema="barbiere"] .btn:not(.btn-piccolo) {
+  min-height: 3rem;
+  padding-inline: 1.5rem;
+  border-radius: 0;
+  border-width: 2px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+[data-tema="barbiere"] .btn:not(.btn-piccolo):not(:disabled) {
+  box-shadow: 4px 4px 0 var(--color-inchiostro);
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+[data-tema="barbiere"] .btn:not(.btn-piccolo):not(:disabled):hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--color-inchiostro);
+}
+[data-tema="barbiere"] .btn:not(.btn-piccolo):not(:disabled):active {
+  transform: translate(4px, 4px);
+  box-shadow: 0 0 0 var(--color-inchiostro);
+}
+/* Primario del barbiere: testo bianco sul rosso, nessun cambio di fondo al passaggio (contrasto). */
+[data-tema="barbiere"] .btn-primario {
+  background-color: var(--color-terra);
+  border-color: var(--color-inchiostro);
+  color: white;
+}
+[data-tema="barbiere"] .btn-primario:hover {
+  background-color: var(--color-terra);
+  border-color: var(--color-inchiostro);
+}
+[data-tema="barbiere"] :focus-visible {
+  border-radius: 0;
+}
+[data-tema="barbiere"] .occhiello {
+  background: var(--color-terra);
+  color: white;
+  padding: 0.2rem 0.5rem;
+  width: fit-content; /* riquadro largo quanto il testo, non tutta la colonna */
+}
+:root:not([data-tema="barbiere"]) .monogramma {
+  border-radius: 9999px;
+}
+[data-tema="barbiere"] .monogramma {
+  border-radius: 0;
+}
+
+/* Prima schermata. */
+.hero {
+  position: relative;
+  isolation: isolate;
+}
+:root:not([data-tema="barbiere"]) .hero h1 {
+  font-style: italic;
+  font-weight: 500;
+  color: var(--color-terra-scura);
+}
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  :root:not([data-tema="barbiere"]) .hero h1 {
+    background-image: linear-gradient(120deg, var(--color-terra), var(--color-terra-scura));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+[data-tema="barbiere"] .hero h1 {
+  font-size: clamp(2.75rem, 11vw, 5.5rem);
+  line-height: 0.95;
+  letter-spacing: 0.005em;
+}
+:root:not([data-tema="barbiere"]) .hero-stato {
+  border: 1px solid color-mix(in srgb, var(--color-terra) 28%, transparent);
+  border-radius: 1.25rem;
+  padding: 1rem 1.25rem;
+  background: color-mix(in srgb, var(--color-carta) 65%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 14px 34px -18px color-mix(in srgb, var(--color-terra) 45%, transparent);
+}
+[data-tema="barbiere"] .hero-stato {
+  border: 2px solid var(--color-inchiostro);
+  border-left-width: 6px;
+  border-left-color: var(--color-terra);
+  padding: 0.875rem 1.125rem;
+  background: var(--color-carta);
+  box-shadow: 4px 4px 0 var(--color-inchiostro);
+}
+
+/* Decori della prima schermata (dietro il testo, aria-hidden). */
+.decoro-hero {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.decoro-salone-svg,
+.decoro-barbiere-svg {
+  position: absolute;
+  /* Sul telefono resta dentro il margine di main (1rem): niente scorrimento laterale. */
+  top: -0.5rem;
+  right: -0.5rem; /* margine anche per la rotazione della fluttuazione */
+  width: min(9rem, 36vw);
+}
+.decoro-salone-svg {
+  color: var(--color-terra);
+  filter: drop-shadow(0 0 26px color-mix(in srgb, var(--color-terra) 35%, transparent));
+  animation: salone-fluttua 11s ease-in-out infinite;
+  opacity: 0.55; /* sul telefono sta dietro il titolo: tenue per non disturbare la lettura */
+}
+.decoro-barbiere-svg {
+  color: var(--color-inchiostro);
+  width: min(8rem, 30vw);
+  opacity: 0.9;
+}
+@media (min-width: 48rem) {
+  .decoro-salone-svg,
+  .decoro-barbiere-svg {
+    top: 0.5rem;
+    right: 1.5rem;
+  }
+  .decoro-salone-svg {
+    width: min(15rem, 26vw);
+    opacity: 1;
+  }
+  .decoro-barbiere-svg {
+    width: min(9rem, 16vw);
+  }
+}
+.scintilla {
+  position: absolute;
+  border-radius: 9999px;
+  background: var(--color-terra);
+  box-shadow: 0 0 8px 1px color-mix(in srgb, var(--color-terra) 70%, transparent);
+  animation: scintilla-brilla 4.5s ease-in-out infinite;
+}
+/* Righe del palo: scorrono di un passo (--palo-passo, in unità dell'SVG) e ricominciano senza stacco. */
+.palo-righe {
+  --palo-passo: 36px; /* = periodo delle righe in DecoroBarbiere.tsx (rossa + blu ogni 36 unità) */
+  animation: palo-scorre 3s linear infinite;
+}
+@keyframes salone-fluttua {
+  50% {
+    transform: translateY(0.9rem) rotate(-3deg);
+  }
+}
+@keyframes scintilla-brilla {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scale(0.7);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+}
+@keyframes palo-scorre {
+  to {
+    transform: translateY(var(--palo-passo, 40px));
+  }
+}
+
+/* Titoli di sezione. */
+/* Filo sopra il primo elemento del titolo (non sul contenitore: nel Listino è una riga flex). */
+:root:not([data-tema="barbiere"]) .titolo-sezione > :first-child::before {
+  content: "";
+  display: block;
+  width: 2.5rem;
+  height: 3px;
+  margin-bottom: 0.75rem;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, var(--color-terra), var(--color-terra-scura));
+}
+[data-tema="barbiere"] .titolo-sezione h2 {
+  text-decoration: underline;
+  text-decoration-color: var(--color-terra);
+  text-decoration-thickness: 4px;
+  text-underline-offset: 0.3em;
+}
+[data-tema="barbiere"] .titolo-sezione h2::before {
+  content: "";
+  display: inline-block;
+  width: 0.7em;
+  height: 0.7em;
+  margin-right: 0.4em;
+  background: var(--color-terra);
+}
+
+/* Listino. */
+[data-tema="barbiere"] .lista-listino {
+  counter-reset: voce;
+}
+:root:not([data-tema="barbiere"]) .voce-listino {
+  margin-bottom: 0.625rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid color-mix(in srgb, var(--color-inchiostro) 12%, transparent);
+  border-radius: 1.25rem;
+  background: color-mix(in srgb, var(--color-carta) 80%, transparent);
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+:root:not([data-tema="barbiere"]) .voce-listino:hover {
+  border-color: color-mix(in srgb, var(--color-terra) 55%, transparent);
+  box-shadow: 0 12px 28px -16px color-mix(in srgb, var(--color-terra) 50%, transparent);
+  transform: translateY(-1px);
+}
+/* Salone: niente puntini, resta lo spaziatore. */
+:root:not([data-tema="barbiere"]) .voce-listino .puntini {
+  border-color: transparent;
+}
+[data-tema="barbiere"] .voce-listino {
+  counter-increment: voce;
+  padding: 1rem 0.5rem;
+  border-bottom: 2px solid var(--color-inchiostro);
+  transition: box-shadow 0.15s, padding-left 0.15s;
+}
+[data-tema="barbiere"] .voce-listino::before {
+  content: counter(voce, decimal-leading-zero);
+  margin-right: 0.75rem;
+  font-family: var(--font-titoli);
+  font-weight: 600;
+  color: var(--color-terra-scura);
+}
+[data-tema="barbiere"] .voce-listino:hover {
+  box-shadow: inset 5px 0 0 var(--color-terra);
+  padding-left: 1rem;
+}
+[data-tema="barbiere"] .voce-prezzo {
+  font-family: var(--font-titoli);
+  font-weight: 600;
+}
+
+/* Schede Orari e Dove siamo. */
+:root:not([data-tema="barbiere"]) .scheda-info {
+  padding: 1.25rem 1.5rem;
+  border: 1px solid color-mix(in srgb, var(--color-inchiostro) 12%, transparent);
+  border-radius: 1.5rem;
+  background: color-mix(in srgb, var(--color-carta) 80%, transparent);
+}
+[data-tema="barbiere"] .scheda-info {
+  padding: 1.25rem 1.5rem;
+  border: 2px solid var(--color-inchiostro);
+  background: var(--color-carta);
+  box-shadow: 4px 4px 0 var(--color-inchiostro);
+}
+
+/* Barra «Prenota» su telefono, rispettando la tacca. */
+:root:not([data-tema="barbiere"]) .barra-prenota {
+  inset-inline: 0.75rem;
+  bottom: max(0.75rem, env(safe-area-inset-bottom));
+  padding: 0.5rem;
+  border: 1px solid color-mix(in srgb, var(--color-terra) 30%, transparent);
+  border-radius: 9999px;
+  background: color-mix(in srgb, var(--color-crema) 82%, transparent);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  backdrop-filter: blur(16px) saturate(1.4);
+  box-shadow: 0 16px 40px -16px color-mix(in srgb, var(--color-inchiostro) 55%, transparent);
+}
+[data-tema="barbiere"] .barra-prenota {
+  inset-inline: 0;
+  bottom: 0;
+  padding: 0.75rem 0.75rem max(0.75rem, env(safe-area-inset-bottom));
+  border-top: 2px solid var(--color-terra);
+  background: var(--color-inchiostro);
+  color: var(--color-crema);
+}
+/* Sulla barra scura il pulsante «Chiama» prende i colori invertiti, altrimenti non si vede. */
+[data-tema="barbiere"] .barra-prenota .btn-secondario {
+  color: var(--color-crema);
+  border-color: var(--color-crema);
+  background: transparent;
+  box-shadow: none;
+}
+/* Telefono: il palo sta dietro il titolo, quindi tenue per non coprire testo e pulsanti. */
+@media (width < 48rem) {
+  .decoro-barbiere-svg {
+    opacity: 0.22;
+  }
+}
+/* Striscia del palo sopra la barra (colori fissi come .striscia-barbiere). */
+[data-tema="barbiere"] .barra-prenota::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: -8px;
+  height: 6px;
+  background: repeating-linear-gradient(-45deg, #b3261e 0 12px, #f3ede1 12px 24px, #2f6fb0 24px 36px, #f3ede1 36px 48px);
+}
+
+/* Movimento: barra e sezioni compaiono scorrendo, solo se il browser lo sa fare e l'utente lo accetta. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .barra-prenota-home {
+      animation: barra-compare linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 22rem;
+    }
+  }
+  @supports (animation-timeline: view()) {
+    :root:not([data-tema="barbiere"]) .rivela {
+      animation: rivela-salone linear both;
+      animation-timeline: view();
+      animation-range: entry 4% entry 48%;
+    }
+    [data-tema="barbiere"] .rivela {
+      animation: rivela-barbiere linear both;
+      animation-timeline: view();
+      animation-range: entry 4% entry 55%;
+    }
+  }
+}
+@keyframes barra-compare {
+  from {
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+  to {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes rivela-salone {
+  from {
+    opacity: 0;
+    transform: translateY(1.75rem);
+  }
+}
+@keyframes rivela-barbiere {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rivela,
+  .barra-prenota-home,
+  .decoro-salone-svg,
+  .palo-righe,
+  .scintilla {
+    animation: none;
+  }
+}
+
+/* Alto contrasto: via sfumature di testo e ombre. */
+@media (forced-colors: active) {
+  :root:not([data-tema="barbiere"]) .hero h1 {
+    background: none;
+    -webkit-text-fill-color: currentColor;
+    color: CanvasText;
+  }
+  .btn,
+  .hero-stato,
+  .scheda-info,
+  .voce-listino {
+    box-shadow: none;
+  }
+}
+
+/* Testi diversi per telefono (tocco) e computer (mouse). */
+.solo-mouse {
+  display: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .solo-mouse {
+    display: inline;
+  }
+  .solo-tocco {
+    display: none;
+  }
+}
+
+/* Galleria dei lavori: striscia che si scorre col dito o con le frecce; toccando una foto si apre a schermo intero. */
+.lavori {
+  display: flex;
+  gap: 0.75rem;
+  margin-inline: -1rem;
+  padding-inline: 1rem;
+  scroll-padding-inline: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.lavori::-webkit-scrollbar {
+  display: none;
+}
+.lavoro {
+  flex: 0 0 74%;
+  max-width: 19rem;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  scroll-snap-align: start;
+  border: 1px solid var(--color-sabbia);
+  border-radius: 1rem;
+  background: var(--color-carta);
+}
+[data-tema="barbiere"] .lavoro {
+  border-radius: 0;
+}
+.lavoro img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.lavoro-apri {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: zoom-in;
+}
+.lavori-scorri {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid color-mix(in srgb, var(--color-inchiostro) 25%, transparent);
+  border-radius: 9999px;
+  font-size: 1.5rem;
+  line-height: 1;
+  transition: opacity 0.2s, background-color 0.2s;
+}
+[data-tema="barbiere"] .lavori-scorri {
+  border-radius: 0;
+}
+.lavori-scorri:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--color-inchiostro) 8%, transparent);
+}
+.lavori-scorri:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+/* Foto a schermo intero (dialog nativo): Esc chiude, lo sfondo resta scuro su ogni tema. */
+.lavori-grande {
+  width: 100vw;
+  max-width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #f4f0ec;
+}
+.lavori-grande[open] {
+  display: grid;
+  place-items: center;
+}
+.lavori-grande::backdrop {
+  background: rgb(8 9 11 / 0.92);
+}
+.lavori-grande figure {
+  display: grid;
+  gap: 0.75rem;
+  justify-items: center;
+  padding: 3.5rem 1rem 1.5rem;
+}
+.lavori-grande figure img {
+  max-width: min(92vw, 36rem);
+  max-height: calc(100dvh - 9rem);
+  width: auto;
+  height: auto;
+  border-radius: 0.75rem;
+  object-fit: contain;
+}
+.lavori-grande figcaption {
+  max-width: 36rem;
+  text-align: center;
+  font-size: 0.875rem;
+  opacity: 0.8;
+}
+.lavori-chiudi,
+.lavori-freccia {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid rgb(244 240 236 / 0.3);
+  border-radius: 9999px;
+  background: rgb(15 17 20 / 0.6);
+  font-size: 1.5rem;
+  line-height: 1;
+}
+.lavori-chiudi {
+  top: max(0.75rem, env(safe-area-inset-top));
+  right: 0.75rem;
+  font-size: 1rem;
+}
+.lavori-freccia {
+  top: 50%;
+  translate: 0 -50%;
+}
+.lavori-freccia.sinistra {
+  left: 0.75rem;
+}
+.lavori-freccia.destra {
+  right: 0.75rem;
+}

@@ -1,0 +1,5 @@
+#!/bin/sh
+# Prima di ogni commit (pochi secondi): niente segreti, nessun errore di lint nel sito.
+set -e
+node scripts/controlla-segreti.mjs
+npm run lint -w apps/web --silent -- --quiet
